@@ -38,9 +38,9 @@ Size: medium
 Blocked by: 1
 Size: medium
 
-- [ ] 5.1 `src/rules/`：`suggestQty`、`floorOf`、`evaluateTick`（breach、每日上限、25% 警示，EOD 與盤中兩種 peak）、`canPlace`、`closeDay`（EOD peak、底線、日紀錄、通過判定與還差多少）
-- [ ] 5.2 `src/rules/presets.ts`：Topstep 50K、Apex 50K EOD（每個欄位旁註 `// 未查證`）、小台 50K 練習，數值照 design.md 表格
-- [ ] 5.3 `src/rules/*.test.ts`：每個 challenge-rules Scenario 一個測試
+- [x] 5.1 `src/rules/`：`suggestQty`、`floorOf`、`evaluateTick`（breach、每日上限、25% 警示，EOD 與盤中兩種 peak）、`canPlace`、`closeDay`（EOD peak、底線、日紀錄、通過判定與還差多少）
+- [x] 5.2 `src/rules/presets.ts`：Topstep 50K、Apex 50K EOD（每個欄位旁註 `// 未查證`）、小台 50K 練習，數值照 design.md 表格
+- [x] 5.3 `src/rules/*.test.ts`：每個 challenge-rules Scenario 一個測試
 
 ## 6. stats
 
