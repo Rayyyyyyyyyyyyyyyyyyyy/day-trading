@@ -67,7 +67,8 @@ Repo 是空的（只有規格與 OpenSpec 工具）。資料來源、商品、�
 - 停損點數須 > 0 且為 tickSize 整數倍，停損價須在虧損側，否則拒絕 `bad-stop`。停利跳空越過時仍以停利價成交（保守，刻意不對稱）。
 - 停損觸發：多單 `p ≤ stop`，成交價 = `min(stop, p) − slippage`；空單對稱。停利觸發：多單 `p ≥ target`，以 target 成交。同一 tick 先檢查停損。
 - 1R = `|entry − stop| × pointValue × qty`，entry 為含滑價的成交價；`target: { r }` 的價格 = entry + side × r × |entry − stop|，再往不利方向取到跳動整數倍。
-- 每個 tick 的順序：broker（停損、停利）→ rules（先 breach、再每日上限；已無倉也照樣判定）→ flat tick 或最後一筆時收盤平倉 → `closeDay`。
+- 每個 tick 的順序：broker（停損、停利）→ rules（先 breach、再每日上限；已無倉也照樣判定）→ flat tick 或最後一筆時收盤平倉 → `closeDay`。收盤平倉後若 balance ≤ floor，先判 `failed` 再 `closeDay`。`act` 手動平倉後用同一個 tick 再跑一次 rules（breach → 收盤；每日上限 → 鎖當日）；`act` 不回事件，UI 看 `session.done`、`session.locked`、`challenge.status`。
+- 下單驗證：qty 須為正整數（`bad-qty`）；`target {pts}` 須 > 0 且為跳動單位倍數、`target {r}` 須 > 0（`bad-target`）。
 - breach / 每日上限 / 收盤平倉：以當下 tick 價 ∓ 滑價成交，出場原因分別為 `breach`、`daily-limit`、`flat`。spec 的 `exitReason` 型別加上 `daily-limit`。
 - 個人每筆風險超過上限：下單被拒，原因 `risk-over-limit`（「要求確認後覆寫」屬於 P1 違規紀錄，UI 階段再做）。
 - MinDays 的「天」= 至少成交一筆的交易日（assumption，Topstep 未查證）。
