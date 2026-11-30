@@ -2,7 +2,7 @@ import type { ExitReason, Instrument, Tick, Trade } from "../types";
 
 export type BrokerState = { position: Trade | null };
 export type Order = { side: 1 | -1; qty: number; stop?: { pts: number } | { price: number }; target?: { pts: number } | { r: number } };
-export type RejectReason = "stop-required" | "bad-stop" | "position-open";
+export type RejectReason = "stop-required" | "bad-stop" | "position-open" | "bad-qty" | "bad-target";
 
 const round2 = (x: number) => Math.round(x * 100) / 100 + 0;
 const isTick = (x: number, tickSize: number) => Math.abs(x / tickSize - Math.round(x / tickSize)) < 1e-9;
@@ -12,6 +12,7 @@ export function placeMarket(state: BrokerState, order: Order, tick: Tick, ins: I
   if (state.position) return reject("position-open");
   if (!order.stop) return reject("stop-required");
   const { side, qty } = order;
+  if (!Number.isInteger(qty) || qty <= 0) return reject("bad-qty");
   const entry = tick.p + side * ins.slippageTicks * ins.tickSize;
   let stop: number;
   if ("pts" in order.stop) {
@@ -23,6 +24,7 @@ export function placeMarket(state: BrokerState, order: Order, tick: Tick, ins: I
   }
   let target: number | undefined;
   if (order.target) {
+    if ("pts" in order.target ? !(order.target.pts > 0) || !isTick(order.target.pts, ins.tickSize) : !(order.target.r > 0)) return reject("bad-target");
     if ("pts" in order.target) target = entry + side * order.target.pts;
     else {
       const units = Math.round(((entry + side * order.target.r * Math.abs(entry - stop)) / ins.tickSize) * 1e6) / 1e6;

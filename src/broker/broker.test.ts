@@ -100,4 +100,10 @@ describe("broker", () => {
     expect(c.exit).toBe(18009.75);
     expect(c.pnl).toBe(52.5);
   });
+
+  it("rejects bad qty and bad targets", () => {
+    const go = (order: Parameters<typeof placeMarket>[1]) => placeMarket(empty, order, tk(20000), MNQ);
+    for (const qty of [0, -2, 1.5]) expect(go({ side: 1, qty, stop: { pts: 10 } })).toEqual({ state: empty, rejected: "bad-qty" });
+    for (const target of [{ pts: 0 }, { pts: 0.1 }, { r: 0 }]) expect(go({ side: 1, qty: 1, stop: { pts: 10 }, target })).toEqual({ state: empty, rejected: "bad-target" });
+  });
 });
