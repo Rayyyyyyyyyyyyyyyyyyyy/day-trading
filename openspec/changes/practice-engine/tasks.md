@@ -3,9 +3,9 @@
 Blocked by: none
 Size: small
 
-- [ ] 1.1 建 `package.json`（`"type": "module"`，scripts `test: vitest run`、`typecheck: tsc --noEmit`，dev dependencies 只有 `typescript`、`vitest`）、`package-lock.json`、`tsconfig.json`（strict）
-- [ ] 1.2 建 `src/types.ts`：`Instrument`、`RuleSet`、`PersonalRules`、`Tick`、`Bar`、`Trade`、`DayRecord`、`Challenge`、`DayFile`、`IndexEntry`，欄位照 design.md「型別」一節
-- [ ] 1.3 建 `src/instruments.ts`：MTX、MNQ 兩個內建商品，數值照 design.md
+- [x] 1.1 建 `package.json`（`"type": "module"`，scripts `test: vitest run`、`typecheck: tsc --noEmit`，dev dependencies 只有 `typescript`、`vitest`）、`package-lock.json`、`tsconfig.json`（strict）
+- [x] 1.2 建 `src/types.ts`：`Instrument`、`RuleSet`、`PersonalRules`、`Tick`、`Bar`、`Trade`、`DayRecord`、`Challenge`、`DayFile`、`IndexEntry`，欄位照 design.md「型別」一節
+- [x] 1.3 建 `src/instruments.ts`：MTX、MNQ 兩個內建商品，數值照 design.md
 
 ## 2. 期交所下載腳本
 
