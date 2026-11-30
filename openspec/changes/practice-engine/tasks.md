@@ -30,8 +30,8 @@ Size: medium
 Blocked by: 1
 Size: medium
 
-- [ ] 4.1 `src/broker/`：`placeMarket`、`onTick`（先停損後停利、跳空停損）、`flatten`、`moveStopToEntry`，PnL 四捨五入到 0.01，R 用開倉時的 1R
-- [ ] 4.2 `src/broker/*.test.ts`：每個 order-broker Scenario 一個測試
+- [x] 4.1 `src/broker/`：`placeMarket`、`onTick`（先停損後停利、跳空停損）、`flatten`、`moveStopToEntry`，PnL 四捨五入到 0.01，R 用開倉時的 1R
+- [x] 4.2 `src/broker/*.test.ts`：每個 order-broker Scenario 一個測試
 
 ## 5. rules 與內建規則組
 
