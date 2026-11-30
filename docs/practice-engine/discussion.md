@@ -70,6 +70,10 @@
 - 2026-11-30 agent: Ruling: 空 repo 的第一個 commit（`.gitignore`、OpenSpec 工具、規格）直接推上 `main` - 沒有預設分支就無法開 PR - 若錯：可 revert。
 - 2026-11-30 agent: Ruling: 下載腳本先看今天（Asia/Taipei）日期，只抓今天以前的交易日，當天收盤後也不抓 - 使用者要求只抓已收盤的；當天檔案收盤前只有夜盤，收盤後補齊時間未知，練習又是隨機抽日、隱藏日期，晚一天抓無損 - 若錯：改成收盤後且檔案含日盤才抓。
 
+- 2026-11-30 user: 接受單一 GitHub 帳號：review evidence 由獨立的 reviewer subagent（未參與實作）以 PR 作者同一帳號留言；merge check M4 依此紀錄放行。
+- 2026-11-30 user: 同意在 `main` 開啟分支保護：必須透過 PR、`test` 與 `evidence-check` 通過、strict、enforce_admins、禁止 force push 與刪除；不要求 approval（單一帳號無法核准自己的 PR）。已用 `gh api` 設定。
+- 2026-11-30 user: 授權 fix round 2 修改 `src/broker/**`（review finding 3：qty／target 驗證），回覆「A」。
+
 ## Open questions
 
 - 一個模擬交易日練多長：預設整個日盤 08:45–13:45，夜盤不播；使用者要改再說。
