@@ -10,6 +10,10 @@
 
 不需要 end-to-end 或瀏覽器測試：這個階段沒有 UI。
 
+## 資料
+
+- `python3 scripts/fetch_taifex.py`：下載期交所近 30 個交易日的 tick（預設 MTX，`--product` 可改），存到 `data/`，只抓今天以前、尚未下載的交易日。
+
 ## Rules
 
 - 期交所等資料商的原始資料只存本機 `data/`（已 gitignore），不進 git：repo 是公開的，期交所條款禁止未經授權重製散布。測試樣本一律手寫、同格式、非真實行情。
