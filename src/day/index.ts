@@ -35,9 +35,29 @@ function exitAll(s: Session, tick: Tick, reason: ExitReason, events: DayEvent[])
 function closeOut(s: Session, events: DayEvent[]): Session {
   const balance = s.challenge.balance;
   const record: DayRecord = { day: s.dayNo, dayId: s.dayId, pnl: round2(balance - s.startBalance), eodBalance: balance, locked: s.locked, traded: s.tradesOpened > 0 };
-  const { challenge, needMore } = closeDay(s.challenge, record);
+  // 收盤平倉的滑價與手續費可能把餘額壓到底線以下（盤中 equity 不含出場成本）。
+  const c = balance <= s.challenge.floor ? { ...s.challenge, status: "failed" as const } : s.challenge;
+  const { challenge, needMore } = closeDay(c, record);
   events.push({ type: "day-closed", record, needMore });
   return { ...s, challenge, done: true };
+}
+
+// 每 tick 與手動平倉後共用：先 breach（平倉、收盤），再每日上限（平倉、鎖當日），否則 warn。
+function applyRules(s: Session, tick: Tick, events: DayEvent[]): Session {
+  const pos = s.broker.position;
+  const unrealized = pos ? (tick.p - pos.entry) * pos.side * s.instrument.pointValue * pos.qty : 0;
+  const ev = evaluateTick(s.challenge, s.challenge.balance + unrealized, s.realized + unrealized);
+  s = { ...s, challenge: { ...s.challenge, peakBalance: ev.peak, floor: ev.floor, status: ev.status } };
+  if (ev.breach) {
+    s = exitAll(s, tick, "breach", events);
+    events.push({ type: "breach" });
+    return closeOut(s, events);
+  }
+  if (ev.dailyLimit && !s.locked) {
+    s = { ...exitAll(s, tick, "daily-limit", events), locked: true };
+    events.push({ type: "daily-limit" });
+  } else if (ev.warn) events.push({ type: "warn", room: ev.room });
+  return s;
 }
 
 export function step(session: Session): { session: Session; events: DayEvent[] } {
@@ -53,19 +73,8 @@ export function step(session: Session): { session: Session; events: DayEvent[] }
     events.push({ type: "exit", trade: s.challenge.trades.at(-1)! });
   }
 
-  const pos = s.broker.position;
-  const unrealized = pos ? (tick.p - pos.entry) * pos.side * s.instrument.pointValue * pos.qty : 0;
-  const ev = evaluateTick(s.challenge, s.challenge.balance + unrealized, s.realized + unrealized);
-  s = { ...s, challenge: { ...s.challenge, peakBalance: ev.peak, floor: ev.floor, status: ev.status } };
-  if (ev.breach) {
-    s = exitAll(s, tick, "breach", events);
-    events.push({ type: "breach" });
-    return { session: closeOut(s, events), events };
-  }
-  if (ev.dailyLimit && !s.locked) {
-    s = { ...exitAll(s, tick, "daily-limit", events), locked: true };
-    events.push({ type: "daily-limit" });
-  } else if (ev.warn) events.push({ type: "warn", room: ev.room });
+  s = applyRules(s, tick, events);
+  if (s.done) return { session: s, events };
 
   if (tick.t >= s.flatMs || s.i === s.ticks.length) {
     s = exitAll(s, tick, "flat", events);
@@ -92,5 +101,6 @@ export function act(session: Session, action: Action): { session: Session; rejec
   }
   if (!session.broker.position) return no("no-position");
   if (action.type === "moveStopToEntry") return { session: { ...session, broker: moveStopToEntry(session.broker) } };
-  return { session: exitAll(session, tick, "manual", []) }; // act 不回事件
+  // act 不回事件；平倉後用同一個 tick 重判規則，否則手動平倉能躲過 breach 與每日上限。
+  return { session: applyRules(exitAll(session, tick, "manual", []), tick, []) };
 }

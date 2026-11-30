@@ -209,4 +209,44 @@ describe("practice day", () => {
     expect(placed.rejected).toBeUndefined();
     expect(placed.session.broker.position?.id).toBe("2-1");
   });
+
+  it("manual flatten that reaches the daily limit locks the day", () => {
+    // 上限 10,000。08:45 @17000 多 5 口 stop 60：entry 17001。09:00 @16962：dayPnl = −39 × 250 = −9,750，未達。
+    // 手動平倉 → exit 16961，pnl = −40 × 250 − 500 = −10,500 ≤ −10,000 → 鎖當日；同一 tick 再下單 → day-locked。
+    // 09:20 @16970 最後一筆收盤，record locked true、pnl −10,500。
+    const c = newChallenge("c4", MTX_50K_PRACTICE, { riskPerTrade: 25000, dailyLossLimit: 10000, maxTradesPerDay: 5 }, MTX);
+    const day: DayFile = { id: "f6a1b2c3d4e5", symbol: "MTX", contract: "202612", ticks: [[ms(8, 45), 17000, 1], [ms(9, 0), 16962, 1], [ms(9, 10), 16962, 1], [ms(9, 20), 16970, 1]] };
+    const five: Action = { type: "place", order: { side: 1, qty: 5, stop: { pts: 60 } } };
+    const { session, rejections } = run(c, day, [{ afterTick: 1, action: five }, { afterTick: 2, action: { type: "flatten" } }, { afterTick: 2, action: five }]);
+    expect(rejections).toEqual(["day-locked"]);
+    expect(session.challenge.trades.map((t) => [t.exitReason, t.pnl])).toEqual([["manual", -10500]]);
+    expect(session.challenge.days).toEqual([{ day: 1, dayId: "f6a1b2c3d4e5", pnl: -10500, eodBalance: 1239500, locked: true, traded: true }]);
+  });
+
+  it("manual flatten below the floor fails the challenge", () => {
+    // 無每日上限。08:45 @17000 多 10 口 stop 200：entry 17001。09:00 @16902：equity = 1,250,000 − 99 × 500 = 1,200,500 > floor。
+    // 手動平倉 → exit 16901，pnl = −100 × 500 − 1,000 = −51,000，balance 1,199,000 ≤ 1,200,000 → failed、當日收盤。
+    const c = newChallenge("c5", { ...MTX_50K_PRACTICE, dailyLossLimit: undefined }, { riskPerTrade: 1e9, dailyLossLimit: 1e9, maxTradesPerDay: 5 }, MTX);
+    const day: DayFile = { id: "a2b3c4d5e6f7", symbol: "MTX", contract: "202612", ticks: [[ms(8, 45), 17000, 1], [ms(9, 0), 16902, 1], [ms(9, 10), 17100, 1]] };
+    const ten: Action = { type: "place", order: { side: 1, qty: 10, stop: { pts: 200 } } };
+    const { session, rejections } = run(c, day, [{ afterTick: 1, action: ten }, { afterTick: 2, action: { type: "flatten" } }, { afterTick: 2, action: ten }]);
+    expect(rejections).toEqual(["day-closed"]);
+    expect(session.i).toBe(2);
+    expect(session.challenge.status).toBe("failed");
+    expect(session.challenge.days).toEqual([{ day: 1, dayId: "a2b3c4d5e6f7", pnl: -51000, eodBalance: 1199000, locked: false, traded: true }]);
+    expect(createDay(session.challenge, { ...day, id: "b3c4d5e6f7a2" }, MTX)).toEqual({ rejected: "challenge-closed" });
+  });
+
+  it("flat exit below the floor fails the challenge", () => {
+    // 同上設定，倉位留到 13:40:30 flat tick @16902：equity 1,200,500 > floor，只發 warn（room 500）。
+    // flat 出場 16901，pnl −51,000，balance 1,199,000 ≤ floor → 收盤時 failed。
+    const c = newChallenge("c6", { ...MTX_50K_PRACTICE, dailyLossLimit: undefined }, { riskPerTrade: 1e9, dailyLossLimit: 1e9, maxTradesPerDay: 5 }, MTX);
+    const day: DayFile = { id: "c4d5e6f7a2b3", symbol: "MTX", contract: "202612", ticks: [[ms(8, 45), 17000, 1], [ms(13, 40, 30), 16902, 1], [ms(13, 45), 17100, 1]] };
+    const { session, events } = run(c, day, [{ afterTick: 1, action: { type: "place", order: { side: 1, qty: 10, stop: { pts: 200 } } } }]);
+    expect(events.map((e) => e.type)).toEqual(["warn", "exit", "day-closed"]);
+    expect(session.challenge.trades[0]).toMatchObject({ exitReason: "flat", exit: 16901, pnl: -51000 });
+    expect(session.challenge.status).toBe("failed");
+    expect(session.challenge.days[0]).toMatchObject({ pnl: -51000, eodBalance: 1199000 });
+    expect(createDay(session.challenge, { ...day, id: "d5e6f7a2b3c4" }, MTX)).toEqual({ rejected: "challenge-closed" });
+  });
 });
