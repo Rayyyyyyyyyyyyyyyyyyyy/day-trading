@@ -22,8 +22,8 @@ Size: medium
 Blocked by: 1
 Size: medium
 
-- [ ] 3.1 `src/feed/`：mulberry32 決定性 RNG、`pickDay`、`sessionTicks`（含 flat tick）、`buildBars`，時間一律是交易日 00:00 起的毫秒偏移
-- [ ] 3.2 `src/feed/*.test.ts`：每個 tick-feed Scenario 一個測試，測試名照 Verify 引號內字串
+- [x] 3.1 `src/feed/`：mulberry32 決定性 RNG、`pickDay`、`sessionTicks`（含 flat tick）、`buildBars`，時間一律是交易日 00:00 起的毫秒偏移
+- [x] 3.2 `src/feed/*.test.ts`：每個 tick-feed Scenario 一個測試，測試名照 Verify 引號內字串
 
 ## 4. broker
 
