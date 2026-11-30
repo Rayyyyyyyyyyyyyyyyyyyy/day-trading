@@ -47,8 +47,8 @@ Size: medium
 Blocked by: 1
 Size: small
 
-- [ ] 6.1 `src/stats/`：`computeStats`、`equityCurve`（底線取每筆的 `floorAtExit`）
-- [ ] 6.2 `src/stats/*.test.ts`：每個 trade-stats Scenario 一個測試
+- [x] 6.1 `src/stats/`：`computeStats`、`equityCurve`（底線取每筆的 `floorAtExit`）
+- [x] 6.2 `src/stats/*.test.ts`：每個 trade-stats Scenario 一個測試
 
 ## 7. 一個練習日的完整流程
 
