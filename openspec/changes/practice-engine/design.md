@@ -20,7 +20,7 @@ Repo 是空的（只有規格與 OpenSpec 工具）。資料來源、商品、�
 - 測試名稱 = Scenario 的 Verify 裡引號內的字串，實作時照抄。
 
 ### 資料檔格式（腳本與 `feed` 的介面）
-- 下載頁 `https://www.taifex.com.tw/cht/3/dlFutPrevious30DaysSalesData`；連結以 regex `Dailydownload/DailydownloadCSV/Daily_(\d{4})_(\d{2})_(\d{2})\.zip` 取出，完整 URL = `https://www.taifex.com.tw/file/taifex/` + 相對路徑；檔名日期 = 交易日。
+- 下載頁 `https://www.taifex.com.tw/cht/3/dlFutPrevious30DaysSalesData`；連結以 regex `Dailydownload/DailydownloadCSV/Daily_(\d{4})_(\d{2})_(\d{2})\.zip` 取出，完整 URL = `https://www.taifex.com.tw/file/taifex/` + 相對路徑；檔名日期 = 交易日。只下載交易日早於今天（Asia/Taipei）的檔案：當天的檔案在收盤前只有夜盤（2026-11-30 09:47 實測），收盤後何時補齊未知，抓了會被當成 `no-day-session` 寫進索引、之後不再重抓。
 - CSV：Big5，表頭 `成交日期,商品代號,到期月份(週別),成交時間,成交價格,成交數量(B+S),近月價格,遠月價格,開盤集合競價`；欄位右側補空白；`成交日期` 為 `YYYYMMDD`、`成交時間` 為 `HHMMSS`（見 foundation.md）。
 - `data/days/<id>.json`：`{ "id": string, "symbol": "MTX", "contract": "202612", "ticks": [[t, p, v], ...] }`。`t` = 該筆距「交易日 00:00（交易所當地時間）」的毫秒數，成交日期早於交易日的夜盤 tick 為負值；檔案不含任何日期或 epoch。`p` 為成交價；`v` 為「成交數量(B+S)」原值，不換算。ticks 依原檔順序保存，含夜盤與日盤。
 - `data/index.json`：`[{ "id", "date": "YYYY-MM-DD", "contract", "open", "high", "low", "close", "rangePts", "volume", "flags": [] }]`，依日期排序；open/high/low/close/rangePts/volume 只算日盤 08:45:00–13:45:00（含兩端），無日盤時為 `null`。

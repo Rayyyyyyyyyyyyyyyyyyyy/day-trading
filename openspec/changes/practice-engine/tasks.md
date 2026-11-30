@@ -14,7 +14,7 @@ Size: medium
 
 - [ ] 2.1 `scripts/fetch_taifex.py`（只用標準函式庫）：解析下載頁的 CSV zip 連結、下載、解壓、Big5 解碼、篩商品、去欄位空白、轉成 `[t, p, v]`
 - [ ] 2.2 合約選擇（日盤 tick 數最多的純月份合約）、日盤彙總、`flags`（`no-day-session`、`short-session`、`contract-change`）
-- [ ] 2.3 寫入 `data/days/<12 位 hex>.json` 與 `data/index.json`；增量只抓缺的日期；解析失敗時先全部解析完再寫入，失敗則 exit 非 0 並印出檔名與行號、不動既有資料；CLI 參數 `--product`（預設 MTX）、`--data-dir`（預設 `data`）
+- [ ] 2.3 寫入 `data/days/<12 位 hex>.json` 與 `data/index.json`；只抓交易日早於今天（Asia/Taipei，`today` 可注入）的檔案；增量只抓缺的日期；解析失敗時先全部解析完再寫入，失敗則 exit 非 0 並印出檔名與行號、不動既有資料；CLI 參數 `--product`（預設 MTX）、`--data-dir`（預設 `data`）
 - [ ] 2.4 `scripts/test_fetch_taifex.py`：`FetchTaifexTest` 內每個 tick-download Scenario 一個測試，樣本在測試內手寫並以 Big5 編碼，下載函式以參數注入，不連網
 
 ## 3. feed

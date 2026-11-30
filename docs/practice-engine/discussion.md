@@ -31,6 +31,8 @@
 
 > 對啊 那幹嘛要用Databento
 
+> 爬蟲就跑 先看今天日期 然後抓到上一次已收盤
+
 ## Finish line
 
 - C1 一個 Python 腳本從期交所「前30個交易日期貨每筆成交資料」抓小台（MTX）近月 tick，依交易日存成 `data/days/<隨機 id>.json` 一天一檔與 `data/index.json`；真實日期只在索引；再跑只抓缺的日子；異常日（無日盤、轉倉日）標記。
@@ -40,7 +42,7 @@
 - C3 `broker` 依 spec 的成交模型下單、持倉、觸發停損停利、算手續費與損益，商品規格（每點價值、跳動單位）是參數。
   Evidence: `npx vitest run src/broker` 通過，案例數值附手算。
 - C4 `rules` 判定虧損底線（EOD / 盤中、可鎖定）、每日虧損上限、個人風控、建議口數、考核通過與一致性，輸出狀態 進行中 / 當日鎖定 / 通過 / 失敗。
-  Evidence: `npx vitest run src/rules` 通過，含 spec 列的邊界（剛好碰到底線、一致性剛好 50%）。
+  Evidence: `npx vitest run src/rules` 通過，含 spec 列的邊界（剛好碰到底線、一致性剛好 55%）。
 - C5 `stats` 算筆數、勝率、平均賺賠、期望值（R）、獲利因子、最大回撤、最長連敗。
   Evidence: `npx vitest run src/stats` 通過。
 - C6 用一個手寫、與期交所同格式的固定交易日加一組腳本化交易跑完一天，最後餘額、底線、統計都等於手算值（spec M1 完成條件）。
@@ -66,6 +68,7 @@
 - 2026-11-30 agent: CI：`.github/workflows/ci.yml` 的 `test` job 跑 `npm ci && npm run typecheck && npm test` 與 `python3 -m unittest discover -s scripts`（檔案存在才跑），`evidence-check` job 跑 `python3 .agent-flow/verify.py --head "$REF"`。
 - 2026-11-30 agent: Repo 規則寫在 `CLAUDE.md`（Verify 指令、資料不進 git、引擎純函式、金額四捨五入）。分支保護：repo 尚無預設分支以外的保護，Plan PR 合併後再設 `main` 需要 `evidence-check`。
 - 2026-11-30 agent: Ruling: 空 repo 的第一個 commit（`.gitignore`、OpenSpec 工具、規格）直接推上 `main` - 沒有預設分支就無法開 PR - 若錯：可 revert。
+- 2026-11-30 agent: Ruling: 下載腳本先看今天（Asia/Taipei）日期，只抓今天以前的交易日，當天收盤後也不抓 - 使用者要求只抓已收盤的；當天檔案收盤前只有夜盤，收盤後補齊時間未知，練習又是隨機抽日、隱藏日期，晚一天抓無損 - 若錯：改成收盤後且檔案含日盤才抓。
 
 ## Open questions
 

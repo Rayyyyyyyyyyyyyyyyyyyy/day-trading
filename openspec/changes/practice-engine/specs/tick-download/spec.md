@@ -37,12 +37,17 @@ Each trading day SHALL be written to `data/days/<id>.json` with a random 12-hex-
   Verify: `python3 -m unittest scripts.test_fetch_taifex.FetchTaifexTest.test_flags_abnormal_days`
 
 ### Requirement: Incremental and safe updates
-A second run SHALL download only dates missing from the index. A file that fails to parse SHALL stop the run with a non-zero exit and a message naming the file and line, leaving existing data untouched.
+A run SHALL read today's date in Asia/Taipei (injectable in tests) and download only trading dates before today, so a file whose day session is unfinished or not yet published is never indexed. A second run SHALL download only such dates missing from the index. A file that fails to parse SHALL stop the run with a non-zero exit and a message naming the file and line, leaving existing data untouched.
 
 #### Scenario: Second run downloads only missing days
 - **WHEN** the index already holds 2026-11-27 and the page lists 2026-11-27 and 2026-11-30
 - **THEN** only 2026-11-30 is fetched
   Verify: `python3 -m unittest scripts.test_fetch_taifex.FetchTaifexTest.test_skips_indexed_dates`
+
+#### Scenario: Today's file is never fetched
+- **WHEN** the page lists 2026-11-27 and 2026-11-30 and the run's date in Asia/Taipei is 2026-11-30 (at 09:47, and separately at 15:00)
+- **THEN** both runs fetch only 2026-11-27 and the index holds no 2026-11-30 entry
+  Verify: `python3 -m unittest scripts.test_fetch_taifex.FetchTaifexTest.test_skips_today`
 
 #### Scenario: Malformed file leaves data untouched
 - **WHEN** a downloaded CSV has a row with a non-numeric price
