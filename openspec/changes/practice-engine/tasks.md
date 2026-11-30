@@ -55,7 +55,7 @@ Size: small
 Blocked by: 3, 4, 5, 6
 Size: large
 
-- [ ] 7.1 `src/day/`：`createDay`、`step`、`act`，每個 tick 依 design.md 的順序跑 broker → rules → 收盤平倉，平倉時寫入 `floorAtExit`；`failed`/`passed` 拒絕新的一天
-- [ ] 7.2 `test/fixtures/scripted-day.json`：手寫 MTX 一日（含夜盤 tick 以驗證不播放），旁邊的測試檔以註解寫出每一筆的手算過程
-- [ ] 7.3 `test/*.test.ts`：每個 practice-day Scenario 一個測試
-- [ ] 7.4 `CLAUDE.md` 補上 `python3 scripts/fetch_taifex.py` 的用法一行；本機實跑一次下載，把天數與每檔筆數的輸出貼到整合 PR
+- [x] 7.1 `src/day/`：`createDay`、`step`、`act`，每個 tick 依 design.md 的順序跑 broker → rules → 收盤平倉，平倉時寫入 `floorAtExit`；`failed`/`passed` 拒絕新的一天
+- [x] 7.2 `test/fixtures/scripted-day.json`：手寫 MTX 一日（含夜盤 tick 以驗證不播放），旁邊的測試檔以註解寫出每一筆的手算過程
+- [x] 7.3 `test/*.test.ts`：每個 practice-day Scenario 一個測試
+- [x] 7.4 `CLAUDE.md` 補上 `python3 scripts/fetch_taifex.py` 的用法一行；本機實跑一次下載，把天數與每檔筆數的輸出貼到整合 PR
