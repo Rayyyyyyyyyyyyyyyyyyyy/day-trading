@@ -1,0 +1,11 @@
+export type Instrument = { symbol: string; currency: string; pointValue: number; tickSize: number; feePerSide: number; slippageTicks: number; timeZone: string; sessionStart: string; flatTime: string };
+export type RuleSet = { name: string; startBalance: number; profitTarget: number; maxLoss: number; drawdownType: "eod" | "intraday"; floorLockAt?: number; dailyLossLimit?: number; consistencyRatio?: number; minDays: number; maxContracts: number; flatTime?: string };
+export type PersonalRules = { riskPerTrade: number; dailyLossLimit: number; maxTradesPerDay: number };
+export type Tick = { t: number; p: number; v: number };
+export type Bar = { t: number; o: number; h: number; l: number; c: number; v: number };
+export type ExitReason = "stop" | "target" | "manual" | "flat" | "breach" | "daily-limit";
+export type Trade = { id: string; day: number; side: 1 | -1; qty: number; entryTime: number; entry: number; stop: number; initialStop: number; target?: number; risk1R: number; exitTime?: number; exit?: number; exitReason?: ExitReason; pnl?: number; r?: number; floorAtExit?: number; tags: Record<string, unknown> };
+export type DayRecord = { day: number; dayId: string; pnl: number; eodBalance: number; locked: boolean; traded: boolean };
+export type Challenge = { id: string; ruleSet: RuleSet; personal: PersonalRules; instrument: Instrument; status: "active" | "passed" | "failed"; balance: number; peakBalance: number; floor: number; days: DayRecord[]; trades: Trade[] };
+export type DayFile = { id: string; symbol: string; contract: string; ticks: [number, number, number][] };
+export type IndexEntry = { id: string; date: string; contract: string; open: number | null; high: number | null; low: number | null; close: number | null; rangePts: number | null; volume: number | null; flags: string[] };
