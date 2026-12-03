@@ -19,6 +19,10 @@ jobs:
       - name: engine
         if: ${{ hashFiles('package-lock.json') != '' }}
         run: npm ci && npm run typecheck && npm test
+      # UI end-to-end: headless chromium against the local dev server with fixture data
+      - name: e2e
+        if: ${{ hashFiles('package-lock.json') != '' && hashFiles('playwright.config.ts') != '' }}
+        run: if [ -x node_modules/.bin/playwright ]; then node_modules/.bin/playwright install --with-deps chromium && node_modules/.bin/playwright test; fi
       - name: download script
         if: ${{ hashFiles('scripts/test_*.py') != '' }}
         run: python3 -m unittest discover -s scripts
@@ -37,6 +41,9 @@ jobs:
       - name: install
         if: ${{ hashFiles('package-lock.json') != '' }}
         run: npm ci
+      - name: chromium
+        if: ${{ hashFiles('package-lock.json') != '' && hashFiles('playwright.config.ts') != '' }}
+        run: if [ -x node_modules/.bin/playwright ]; then node_modules/.bin/playwright install --with-deps chromium; fi
       - run: python3 .agent-flow/verify.py --head "$REF"
         env:
           REF: ${{ github.head_ref }}
