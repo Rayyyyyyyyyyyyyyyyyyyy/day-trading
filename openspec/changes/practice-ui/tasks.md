@@ -39,9 +39,9 @@ Size: large
 Blocked by: 1
 Size: medium
 
-- [ ] 4.1 `src/ui/components/Chart.tsx`：Lightweight Charts 5 的 K 線，支援 1 分／5 分、`update`／`setData`，時間軸只顯示 HH:MM，漲跌色依設定
-- [ ] 4.2 進場、停損、停利 price line（實線、虛線、點線），加上帶編號的 markers
-- [ ] 4.3 容器加 `data-bars`、`data-markers`、`data-lines` 測試屬性
+- [x] 4.1 `src/ui/components/Chart.tsx`：Lightweight Charts 5 的 K 線，支援 1 分／5 分、`update`／`setData`，時間軸只顯示 HH:MM，漲跌色依設定
+- [x] 4.2 進場、停損、停利 price line（實線、虛線、點線），加上帶編號的 markers
+- [x] 4.3 容器加 `data-bars`、`data-markers`、`data-lines` 測試屬性
 
 ## 5. 交易頁面板
 
