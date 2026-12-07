@@ -28,11 +28,11 @@ Size: medium
 Blocked by: 2
 Size: large
 
-- [ ] 3.1 `src/ui/data.ts`：fetch index 與日檔，回傳 loading、error、empty 狀態
-- [ ] 3.2 `src/ui/store.ts`（Zustand）：settings、challenge、session、simMs、speed、playing、tab、timeframe、stopPts、targetMode、targetValue、qtyOverride、lastRejection、loadState，以及以下 action：startChallenge、startDay、play、pause、setSpeed、nextBar、place、flatten、moveStopToEntry、setTag、closeAndReview、newChallenge
-- [ ] 3.3 用 `requestAnimationFrame` 推進播放。`session.done` 時停止播放；只有 `challenge.status === "active"` 時才切到檢討，失敗時留在交易頁。只有 store 負責切換分頁
-- [ ] 3.4 每次狀態變動都存到 localStorage；載入時還原，並重新讀取日檔；重新整理後一律暫停
-- [ ] 3.5 `src/ui/store.test.ts`：測下單流程、還原、收盤切換。challenge id 由 store 用 `crypto.randomUUID()` 產生；`import.meta.env.DEV` 時把 store 掛到 `window.__store`，給 e2e 讀取
+- [x] 3.1 `src/ui/data.ts`：fetch index 與日檔，回傳 loading、error、empty 狀態
+- [x] 3.2 `src/ui/store.ts`（Zustand）：settings、challenge、session、simMs、speed、playing、tab、timeframe、stopPts、targetMode、targetValue、qtyOverride、lastRejection、loadState，以及以下 action：startChallenge、startDay、play、pause、setSpeed、nextBar、place、flatten、moveStopToEntry、setTag、closeAndReview、newChallenge
+- [x] 3.3 用 `requestAnimationFrame` 推進播放。`session.done` 時停止播放；`challenge.status` 不是 `"failed"` 時才切到檢討，失敗時留在交易頁。只有 store 負責切換分頁
+- [x] 3.4 每次狀態變動都存到 localStorage；載入時還原，並重新讀取日檔；重新整理後一律暫停
+- [x] 3.5 `src/ui/store.test.ts`：測下單流程、還原、收盤切換。challenge id 由 store 用 `crypto.randomUUID()` 產生；`import.meta.env.DEV` 時把 store 掛到 `window.__store`，給 e2e 讀取
 
 ## 4. 圖表元件
 

@@ -160,7 +160,7 @@ Lightweight Charts 5 的寫法：
 **分頁與焦點**：
 
 - 只有 store 會改 `tab`。
-- 收盤後，只有 `challenge.status === "active"` 才切到檢討頁；失敗時留在交易頁，並顯示結算連結。
+- 收盤後，`challenge.status` 不是 `"failed"` 就切到檢討頁（含最後一天通過，當天交易仍要檢討）；失敗時留在交易頁，並顯示結算連結。
 - `Escape` 會離開輸入框。
 
 **測試屬性**：
