@@ -69,9 +69,9 @@ Size: medium
 Blocked by: 3
 Size: medium
 
-- [ ] 7.1 `ReviewPage`：當日摘要、揭曉日期、每筆交易的標籤（策略、是否照規則、情緒、備註）、開始下一天的 gate
-- [ ] 7.2 `StatsPage`：七個統計數字（null 顯示 —）、淨值曲線含底線（Lightweight Charts，容器加 `data-points` 屬性）、每日列表、空狀態
-- [ ] 7.3 元件測試
+- [x] 7.1 `ReviewPage`：當日摘要、揭曉日期、每筆交易的標籤（策略、是否照規則、情緒、備註）、開始下一天的 gate
+- [x] 7.2 `StatsPage`：七個統計數字（null 顯示 —）、淨值曲線含底線（Lightweight Charts，容器加 `data-points` 屬性）、每日列表、空狀態
+- [x] 7.3 元件測試
 
 ## 8. 組裝與端到端
 
