@@ -7,6 +7,12 @@ export type Action = { type: "place"; order: Order } | { type: "flatten" } | { t
 export type DayEvent = { type: "exit"; trade: Trade } | { type: "breach" } | { type: "daily-limit" } | { type: "warn"; room: number } | { type: "day-closed"; record: DayRecord; needMore: number | null };
 export type Session = { challenge: Challenge; instrument: Instrument; broker: BrokerState; ticks: Tick[]; i: number; last: Tick | null; dayNo: number; dayId: string; startBalance: number; realized: number; locked: boolean; tradesOpened: number; seq: number; done: boolean; flatMs: number };
 
+// 持倉在 price 的未實現損益（不含出場成本）；沒有部位為 0。
+export function unrealizedPnl(s: Session, price: number): number {
+  const pos = s.broker.position;
+  return pos ? (price - pos.entry) * pos.side * s.instrument.pointValue * pos.qty : 0;
+}
+
 const round2 = (x: number) => Math.round(x * 100) / 100 + 0;
 
 export function createDay(challenge: Challenge, dayFile: DayFile, instrument: Instrument): Session | { rejected: "challenge-closed" | "no-ticks" } {
@@ -44,8 +50,7 @@ function closeOut(s: Session, events: DayEvent[]): Session {
 
 // 每 tick 與手動平倉後共用：先 breach（平倉、收盤），再每日上限（平倉、鎖當日），否則 warn。
 function applyRules(s: Session, tick: Tick, events: DayEvent[]): Session {
-  const pos = s.broker.position;
-  const unrealized = pos ? (tick.p - pos.entry) * pos.side * s.instrument.pointValue * pos.qty : 0;
+  const unrealized = unrealizedPnl(s, tick.p);
   const ev = evaluateTick(s.challenge, s.challenge.balance + unrealized, s.realized + unrealized);
   s = { ...s, challenge: { ...s.challenge, peakBalance: ev.peak, floor: ev.floor, status: ev.status } };
   if (ev.breach) {
