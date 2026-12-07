@@ -20,6 +20,9 @@ export function newChallenge(id: string, ruleSet: RuleSet, personal: PersonalRul
   return { id, ruleSet, personal, instrument, status: "active", balance: ruleSet.startBalance, peakBalance: ruleSet.startBalance, floor: floorOf(ruleSet, ruleSet.startBalance), days: [], trades: [] };
 }
 
+// 每日虧損上限：規則組與個人上限取嚴者。
+export const dailyLossCap = (c: Challenge): number => Math.min(c.ruleSet.dailyLossLimit ?? Infinity, c.personal.dailyLossLimit);
+
 export function evaluateTick(c: Challenge, equity: number, dayPnl: number) {
   const rs = c.ruleSet;
   const peak = rs.drawdownType === "intraday" ? Math.max(c.peakBalance, equity) : c.peakBalance;
@@ -28,7 +31,7 @@ export function evaluateTick(c: Challenge, equity: number, dayPnl: number) {
   const room = equity - floor;
   return {
     breach,
-    dailyLimit: dayPnl <= -Math.min(rs.dailyLossLimit ?? Infinity, c.personal.dailyLossLimit),
+    dailyLimit: dayPnl <= -dailyLossCap(c),
     room,
     warn: !breach && room <= 0.25 * rs.maxLoss,
     peak,

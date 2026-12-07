@@ -1,0 +1,31 @@
+/* 交易頁與頂列的版面；色票與共用 class 在 theme.css。 */
+.top { height: 44px; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: var(--bg-top); border-bottom: 1px solid var(--line); }
+.top b { font-size: 14px; color: var(--text-strong); }
+.top button { background: transparent; border: 0; cursor: pointer; }
+.tabs { display: flex; gap: 14px; align-self: stretch; }
+.tabs button { padding: 0 2px; opacity: 0.6; border-bottom: 2px solid transparent; }
+.tabs button:hover { opacity: 0.85; }
+.tabs button[aria-selected="true"] { opacity: 1; color: var(--text-strong); border-bottom-color: var(--accent); }
+.play { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.play > button { min-width: 28px; padding: 4px 6px; border-radius: 3px; }
+.play > button:hover:not(:disabled) { background: var(--line); }
+.clock { color: var(--text-strong); }
+.seg { display: flex; border: 1px solid var(--line-input); border-radius: 3px; }
+.seg button { padding: 3px 8px; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+
+.tp { display: grid; grid-template-columns: 1fr 340px; grid-template-rows: 1fr 236px; height: calc(100vh - 44px); min-height: 600px; }
+/* 右欄跨滿整個高度：1280×800 下距底線與當日損益仍在第一屏（brief §2）。 */
+.tp-chart { grid-column: 1; grid-row: 1; position: relative; min-height: 0; padding: 8px; border-right: 1px solid var(--line); }
+.tp-skeleton { width: 100%; height: 100%; border-radius: 3px; }
+.tp-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; }
+.tp-error button { padding: 6px 14px; border: 0; border-radius: 3px; cursor: pointer; }
+.tp-side { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg-side); }
+.tp-side .pair { display: flex; gap: 6px; }
+.tp-side .reason { min-height: 1.4em; }
+.tp-side .btns button.btn-primary { flex: 1; }
+.tp-side .link { color: var(--accent-text); text-underline-offset: 3px; }
+.tp-side .pn > p { margin-bottom: 8px; }
+.tp-bottom { grid-column: 1; grid-row: 2; overflow-y: auto; border-top: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--bg-bottom); }
+.tp-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: calc(100vh - 44px); color: var(--text-dim); }
+.tp-empty code { padding: 8px 12px; border: 1px solid var(--line-input); border-radius: 3px; background: var(--bg-input); color: var(--text-strong); font-family: ui-monospace, Menlo, monospace; user-select: all; }

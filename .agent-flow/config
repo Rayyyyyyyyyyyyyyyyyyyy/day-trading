@@ -1,1 +1,2 @@
 protect: scripts/vtest.mjs
+protect: playwright.config.ts

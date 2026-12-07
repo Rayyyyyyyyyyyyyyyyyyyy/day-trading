@@ -1,0 +1,38 @@
+[
+ {
+  "id": "fx-day-a",
+  "date": "2020-01-06",
+  "contract": "202001",
+  "open": 20000,
+  "high": 20080,
+  "low": 19880,
+  "close": 19887,
+  "rangePts": 200,
+  "volume": 464,
+  "flags": []
+ },
+ {
+  "id": "fx-day-b",
+  "date": "2020-01-07",
+  "contract": "202001",
+  "open": 20000,
+  "high": 20080,
+  "low": 19880,
+  "close": 19887,
+  "rangePts": 200,
+  "volume": 464,
+  "flags": []
+ },
+ {
+  "id": "fx-day-c",
+  "date": "2020-01-08",
+  "contract": "202001",
+  "open": 20000,
+  "high": 20080,
+  "low": 19880,
+  "close": 19887,
+  "rangePts": 200,
+  "volume": 464,
+  "flags": []
+ }
+]

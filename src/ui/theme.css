@@ -1,0 +1,78 @@
+/* 色票與密度取自 docs/ui-design/canon.html；元件只用這些變數與共用 class，不自己寫色碼。 */
+:root {
+  --bg: #131722;
+  --bg-top: #1e222d;
+  --bg-side: #181c27;
+  --bg-bottom: #161a25;
+  --bg-input: #0f121a;
+  --line: #2a2e39;
+  --line-soft: #222631;
+  --line-input: #363a45;
+  --text: #d1d4dc;
+  --text-dim: #9598a1;
+  --text-strong: #fff;
+  --accent: #2962ff;
+  --accent-soft: #2962ff33;
+  --accent-text: #82a8ff;
+  --meter: #5b8def;
+  --warn: #f0b429;
+  --fail: #e0383e;
+  --red: #ef5350;
+  --green: #26a69a;
+  --buy-red: #e0383e;
+  --buy-green: #1fa35b;
+  /* 預設紅漲綠跌；根元素加 data-updown="green-up" 切成綠漲紅跌 */
+  --up: var(--red);
+  --down: var(--green);
+  --buy: var(--buy-red);
+  --sell: var(--buy-green);
+}
+:root[data-updown="green-up"] {
+  --up: var(--green);
+  --down: var(--red);
+  --buy: var(--buy-green);
+  --sell: var(--buy-red);
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-width: 1280px;
+  font: 13px/1.4 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--text);
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
+
+.pn { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.pn h3 { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--text-dim); }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+.k { opacity: 0.65; }
+input, select, textarea { padding: 4px 6px; background: var(--bg-input); color: var(--text-strong); border: 1px solid var(--line-input); border-radius: 3px; }
+input { width: 70px; }
+.btns { display: flex; gap: 8px; margin-top: 10px; }
+.btns button { flex: 1; padding: 9px; font-weight: 600; font-size: 14px; border: 0; border-radius: 3px; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-buy { background: var(--buy); color: #fff; }
+.btn-sell { background: var(--sell); color: #fff; }
+.btn-ghost { background: transparent; border: 1px solid currentColor !important; color: inherit; }
+.btn-primary { background: var(--accent); color: #fff; }
+.pill { padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent-text); }
+.pill.is-fail { background: #e0383e33; color: var(--red); }
+.pill.is-pass { background: #26a69a33; color: var(--green); }
+.meter { height: 6px; margin: 2px 0 8px; background: var(--line); }
+.meter > i { display: block; height: 100%; background: var(--meter); }
+.meter.is-warn > i { background: var(--warn); }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.warn { color: var(--warn); }
+.fail { color: var(--red); }
+.reason { margin-top: 8px; color: var(--warn); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--line-soft); }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; opacity: 0.6; }
+
+.skeleton { background: linear-gradient(90deg, var(--line-soft), var(--line), var(--line-soft)); }
