@@ -13,15 +13,15 @@ Size: medium
 Blocked by: 1
 Size: medium
 
-- [ ] 2.1 `src/ui/lib/playback.ts`：`advance(session, toMs)`、`nextBar(session, minutes)`
-- [ ] 2.2 `src/ui/lib/orderPreview.ts`：`preview(session, {stopPts, qty?, target?})`
-- [ ] 2.3 `src/ui/lib/reasons.ts`：照 design「介面約定」的對照表，把拒絕代碼對應到中文，未知代碼原樣回傳；另外加 `src/ui/lib/format.ts`，放金額、R 與 `fmtStats` 的格式化
-- [ ] 2.4 `src/ui/lib/persist.ts`：`serialize(state)` 存檔時去掉 ticks；`restore(saved, dayFile)` 用日檔與 `sessionTicks` 接回 ticks
-- [ ] 2.5 `src/ui/lib/clock.ts`：`clocks(t, instrument, date)`
-- [ ] 2.6 `src/ui/lib/days.ts`：只從未用過的日子抽，抽完時回報
-- [ ] 2.7 `src/ui/lib/review.ts`：`canStartNextDay(challenge, dayNo)`
-- [ ] 2.8 `src/ui/lib/setup.ts`：依商品列出預設規則組；依練習長度設定 `flatTime`
-- [ ] 2.9 以上各項的測試，測試名稱照 spec 的 Verify
+- [x] 2.1 `src/ui/lib/playback.ts`：`advance(session, toMs)`、`nextBar(session, minutes)`
+- [x] 2.2 `src/ui/lib/orderPreview.ts`：`preview(session, {stopPts, qty?, target?})`
+- [x] 2.3 `src/ui/lib/reasons.ts`：照 design「介面約定」的對照表，把拒絕代碼對應到中文，未知代碼原樣回傳；另外加 `src/ui/lib/format.ts`，放金額、R 與 `fmtStats` 的格式化
+- [x] 2.4 `src/ui/lib/persist.ts`：`serialize(state)` 存檔時去掉 ticks；`restore(saved, dayFile)` 用日檔與 `sessionTicks` 接回 ticks
+- [x] 2.5 `src/ui/lib/clock.ts`：`clocks(t, instrument, date)`
+- [x] 2.6 `src/ui/lib/days.ts`：只從未用過的日子抽，抽完時回報
+- [x] 2.7 `src/ui/lib/review.ts`：`canStartNextDay(challenge, dayNo)`
+- [x] 2.8 `src/ui/lib/setup.ts`：依商品列出預設規則組；依練習長度設定 `flatTime`
+- [x] 2.9 以上各項的測試，測試名稱照 spec 的 Verify
 
 ## 3. Store 與資料讀取
 
