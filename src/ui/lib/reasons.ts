@@ -1,6 +1,7 @@
 import type { RejectReason } from "../../broker";
 import type { createDay } from "../../day";
 import type { canPlace, suggestQty } from "../../rules";
+import type { ExitReason } from "../../types";
 
 // act 自己的拒絕代碼在引擎裡是 string，這裡手列。
 type ActReason = "day-closed" | "challenge-closed" | "no-tick" | "no-position";
@@ -30,3 +31,5 @@ const TEXT: Record<EngineReason, string> = {
 };
 
 export const reasonText = (code: string): string => (Object.hasOwn(TEXT, code) ? TEXT[code as EngineReason] : code);
+
+export const EXIT_TEXT: Record<ExitReason, string> = { stop: "停損", target: "停利", manual: "手動平倉", flat: "收盤平倉", breach: "觸底", "daily-limit": "當日上限" };

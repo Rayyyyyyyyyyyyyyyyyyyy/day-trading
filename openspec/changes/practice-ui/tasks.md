@@ -48,11 +48,11 @@ Size: medium
 Blocked by: 3, 4
 Size: large
 
-- [ ] 5.1 `TopBar`：規則組名稱、第 N 天、狀態 pill、警示標記、時鐘、播放／暫停、下一根、速度、1分／5分、分頁
-- [ ] 5.2 `OrderPanel`：停損（必填）、停利模式、口數預填、試算、做多／做空、拒絕原因、停損太寬、持倉時停用、當日鎖定與失敗時換成說明
-- [ ] 5.3 `PositionPanel`、`AccountPanel`（25% 警示）、`TradesTable`
-- [ ] 5.4 `TradingPage`：組合以上元件與 Chart，處理空資料、載入中、載入失敗＋重試
-- [ ] 5.5 元件測試，名稱照 spec 的 Verify。元件一律吃 props，不直接綁 store；store 只由 `TradingPage` 這類頁面元件接上
+- [x] 5.1 `TopBar`：規則組名稱、第 N 天、狀態 pill、警示標記、時鐘、播放／暫停、下一根、速度、1分／5分、分頁
+- [x] 5.2 `OrderPanel`：停損（必填）、停利模式、口數預填、試算、做多／做空、拒絕原因、停損太寬、持倉時停用、當日鎖定與失敗時換成說明
+- [x] 5.3 `PositionPanel`、`AccountPanel`（25% 警示）、`TradesTable`
+- [x] 5.4 `TradingPage`：組合以上元件與 Chart，處理空資料、載入中、載入失敗＋重試
+- [x] 5.5 元件測試，名稱照 spec 的 Verify。元件一律吃 props，不直接綁 store；store 只由 `TradingPage` 這類頁面元件接上
 
 ## 6. 考核頁
 

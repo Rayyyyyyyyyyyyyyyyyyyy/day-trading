@@ -1,11 +1,11 @@
-import type { ExitReason, Trade } from "../../types";
+import type { Trade } from "../../types";
 import { hms } from "../lib/clock";
 import { fmtMoney, fmtR, fmtSigned } from "../lib/format";
+import { EXIT_TEXT as EXIT } from "../lib/reasons";
 import { canStartNextDay } from "../lib/review";
 import { useStore } from "../store";
 import "./ReviewPage.css";
 
-const EXIT: Record<ExitReason, string> = { stop: "停損", target: "停利", manual: "手動平倉", flat: "收盤平倉", breach: "觸底", "daily-limit": "當日上限" };
 const dir = (n: number | undefined) => (n === undefined || n === 0 ? undefined : n > 0 ? "up" : "down");
 const text = (v: unknown) => (typeof v === "string" ? v : "");
 

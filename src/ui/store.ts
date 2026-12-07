@@ -205,7 +205,7 @@ export const makeStore = () =>
       setTimeframe: (timeframe) => set({ timeframe }),
       setTab: (tab) => set({ tab }),
       setSettings: (patch) => set((st) => ({ settings: { ...st.settings, ...patch } })),
-      setForm: (patch) => set(patch),
+      setForm: (patch) => set({ ...patch, lastRejection: null }), // 改了表單，上一次的拒絕原因就不再適用
 
       nextBar: () => {
         const { session, timeframe } = get();
