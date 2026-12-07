@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { CandlestickSeries, createChart, createSeriesMarkers, LineStyle, type IChartApi, type IPriceLine, type ISeriesApi, type ISeriesMarkersPluginApi, type SeriesMarker, type Time, type UTCTimestamp } from "lightweight-charts";
+import { CandlestickSeries, createChart, createSeriesMarkers, LineStyle, type AutoscaleInfo, type IChartApi, type IPriceLine, type ISeriesApi, type ISeriesMarkersPluginApi, type SeriesMarker, type Time, type UTCTimestamp } from "lightweight-charts";
 import { buildBars, hhmmToMs } from "../../feed";
 import type { Bar, Instrument, Tick, Trade } from "../../types";
 
@@ -87,6 +87,15 @@ export function Chart({ ticks, played, minutes, instrument, trades, position, re
     const shown = specs.filter(([, , price]) => price !== undefined);
     a.lines = shown.map(([, title, price, lineStyle]) => a.series.createPriceLine({ price: price!, title, lineStyle, color: LINE, lineWidth: 1, axisLabelVisible: true }));
     box.current!.dataset.lines = shown.map(([key]) => key).join(",");
+    // 自動縮放預設只看 K 棒；把部位的線一起納入，停損停利才不會落在畫面外。
+    const prices = shown.map(([, , price]) => price!);
+    a.series.applyOptions({
+      autoscaleInfoProvider: (base: () => AutoscaleInfo | null) => {
+        const r = base();
+        if (!r?.priceRange || prices.length === 0) return r;
+        return { ...r, priceRange: { minValue: Math.min(r.priceRange.minValue, ...prices), maxValue: Math.max(r.priceRange.maxValue, ...prices) } };
+      },
+    });
   }, [position]);
 
   useEffect(() => {

@@ -58,3 +58,20 @@ test("timeframe switch rebuilds bars", async ({ page }) => {
   await page.getByRole("button", { name: "5分" }).click();
   await expect(chart(page)).toHaveAttribute("data-bars", "3");
 });
+
+// brief §2：持倉時未實現、距底線、當日損益都要在 1280×800 的第一屏內。
+test("key account numbers stay on screen while holding", async ({ page }) => {
+  await startChallenge(page);
+  await setOrder(page, "30", "2");
+  await stepOnce(page);
+  await page.keyboard.press("b");
+  await expect(region(page, "部位")).toBeVisible();
+  // 右欄會捲動，被裁掉的元素座標仍在視窗內，所以跟右欄可見區域與視窗兩者取小的底邊比。
+  const side = (await page.locator(".tp-side").boundingBox())!;
+  const bottom = Math.min(side.y + side.height, page.viewportSize()!.height);
+  for (const text of ["未實現", "距底線", "當日 / 上限"]) {
+    const box = await page.getByText(text, { exact: true }).boundingBox();
+    expect(box, text).not.toBeNull();
+    expect(box!.y + box!.height, text).toBeLessThanOrEqual(bottom);
+  }
+});
