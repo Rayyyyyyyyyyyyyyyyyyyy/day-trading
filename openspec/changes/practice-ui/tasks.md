@@ -3,10 +3,10 @@
 Blocked by: none
 Size: medium
 
-- [ ] 1.1 安裝依賴（版本見 foundation-research.md）：vite、@vitejs/plugin-react、react、react-dom、zustand、lightweight-charts、@playwright/test、@testing-library/react、jsdom、@types/react、@types/react-dom。package.json 加上 `dev`、`build`、`e2e` 三個指令；tsconfig 加 `jsx: react-jsx` 和 DOM lib
-- [ ] 1.2 `src/ui/dev/dataPlugin.ts`：dev 專用的 `/data/*` middleware，讀 `DATA_DIR`（預設 `data`），擋路徑穿越；`vite.config.ts` 掛上這個 plugin 與 react plugin；`index.html` 與 `src/ui/main.tsx` 渲染一個空殼 App
-- [ ] 1.3 `src/ui/dev/dataPlugin.test.ts`：測 middleware；以及實際跑一次 `vite build` 到暫存目錄，確認產出裡沒有資料
-- [ ] 1.4 `e2e/fixtures/data/`：手寫 3 個非真實行情的日檔（每檔約 200 筆 tick），以及 `index.json`（含 date 欄位）。三檔的價格路徑相同，只有 id 和日期不同，所以 e2e 不受抽到哪一天影響。路徑要求：第一筆在 08:45:00；08:45–08:57 每分鐘都有 tick；之後有一段 10 分鐘以上沒有 tick；中間有足以打到停損和停利的走勢；最後一筆在 13:40 之後
+- [x] 1.1 安裝依賴（版本見 foundation-research.md）：vite、@vitejs/plugin-react、react、react-dom、zustand、lightweight-charts、@playwright/test、@testing-library/react、jsdom、@types/react、@types/react-dom。package.json 加上 `dev`、`build`、`e2e` 三個指令；tsconfig 加 `jsx: react-jsx` 和 DOM lib
+- [x] 1.2 `src/ui/dev/dataPlugin.ts`：dev 專用的 `/data/*` middleware，讀 `DATA_DIR`（預設 `data`），擋路徑穿越；`vite.config.ts` 掛上這個 plugin 與 react plugin；`index.html` 與 `src/ui/main.tsx` 渲染一個空殼 App
+- [x] 1.3 `src/ui/dev/dataPlugin.test.ts`：測 middleware；以及實際跑一次 `vite build` 到暫存目錄，確認產出裡沒有資料
+- [x] 1.4 `e2e/fixtures/data/`：手寫 3 個非真實行情的日檔（每檔約 200 筆 tick），以及 `index.json`（含 date 欄位）。三檔的價格路徑相同，只有 id 和日期不同，所以 e2e 不受抽到哪一天影響。路徑要求：第一筆在 08:45:00；08:45–08:57 每分鐘都有 tick；之後有一段 10 分鐘以上沒有 tick；中間有足以打到停損和停利的走勢；最後一筆在 13:40 之後
 
 ## 2. 純邏輯 lib
 
