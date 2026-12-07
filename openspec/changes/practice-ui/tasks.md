@@ -78,8 +78,8 @@ Size: medium
 Blocked by: 4, 5, 6, 7
 Size: large
 
-- [ ] 8.1 `App.tsx`：分頁（跟隨 store 的 `tab`）、全域快捷鍵（在輸入框裡不觸發，Escape 離開輸入框）、`stop-required` 或 `bad-stop` 被拒時把焦點移到停損輸入框
-- [ ] 8.2 照 `docs/ui-design/canon.html` 套用深色 tokens 與密度（實作前先讀 impeccable 的 `reference/craft-floor.md`）
-- [ ] 8.3 `e2e/shell.e2e.ts`、`e2e/trading.e2e.ts`、`e2e/challenge.e2e.ts`、`e2e/review.e2e.ts`，測試名稱照 spec 的 Verify
-- [ ] 8.4 截圖腳本 `e2e/screens.e2e.ts`：交易、檢討、統計、考核 4 張，寬度 1280，存到 `docs/practice-ui/screens/`，供使用者判斷 C8
-- [ ] 8.5 `CLAUDE.md` 補上 `npm run dev` 與 `npm run e2e` 的用法
+- [x] 8.1 `App.tsx`：分頁（跟隨 store 的 `tab`）、全域快捷鍵（在輸入框裡不觸發，Escape 離開輸入框）、`stop-required` 或 `bad-stop` 被拒時把焦點移到停損輸入框
+- [x] 8.2 照 `docs/ui-design/canon.html` 套用深色 tokens 與密度（實作前先讀 impeccable 的 `reference/craft-floor.md`）
+- [x] 8.3 `e2e/shell.e2e.ts`、`e2e/trading.e2e.ts`、`e2e/challenge.e2e.ts`、`e2e/review.e2e.ts`，測試名稱照 spec 的 Verify
+- [x] 8.4 截圖腳本 `e2e/screens.e2e.ts`：交易、檢討、統計、考核 4 張，寬度 1280，存到 `docs/practice-ui/screens/`，供使用者判斷 C8
+- [x] 8.5 `CLAUDE.md` 補上 `npm run dev` 與 `npm run e2e` 的用法

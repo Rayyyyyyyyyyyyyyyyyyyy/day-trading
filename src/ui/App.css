@@ -1,0 +1,4 @@
+/* 瀏覽器自帶的表面（捲軸、原生控制項、選取、游標）也套深色色票。 */
+:root { color-scheme: dark; accent-color: var(--accent); caret-color: var(--accent-text); }
+::selection { background: var(--accent-soft); color: var(--text-strong); }
+* { scrollbar-width: thin; scrollbar-color: var(--line-input) transparent; }

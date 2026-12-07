@@ -32,6 +32,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 分支 `agent-flow/<topic>`（`-plan`／`-archive` 結尾為計畫／封存 PR）：CI 的 `evidence-check` 跑 `.agent-flow/verify.py --head <分支>`，逐條執行 spec 裡每個 Scenario 的 `Verify:` 指令，只看 exit code。本機可跑 `python3 .agent-flow/verify.py`。
 - `scripts/vtest.mjs`、`playwright.config.ts` 受 `.agent-flow/config` 保護，不要改。
 
+## 執行
+
+- `npm run dev`：開發伺服器，練習畫面讀本機 `data/`（`DATA_DIR=<目錄> npm run dev` 可改）；還沒資料時畫面會提示先下載。
+- `npm run e2e`：全部端到端測試（自己起 dev server，資料用 `e2e/fixtures/data/`）。
+- `SCREENS=1 node_modules/.bin/playwright test e2e/screens.e2e.ts`：重產 `docs/practice-ui/screens/` 的 4 張截圖；沒設 `SCREENS` 時這支會跳過。
+
 ## 資料
 
 - `python3 scripts/fetch_taifex.py`：下載期交所近 30 個交易日的 tick（預設 MTX，`--product` 可改），存到 `data/`，只抓今天以前、尚未下載的交易日。
